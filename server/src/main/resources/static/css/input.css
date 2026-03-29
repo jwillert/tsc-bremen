@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+/* Content paths */
+@source "../../../kotlin";
+@source "../..";
+
+/* Theme customization */
+@theme {
+  --font-sans: Inter, sans-serif;
+}
+
+/* DaisyUI */
+@plugin "daisyui";
+
+@plugin "daisyui/theme" {
+  name: "tsc";
+  default: true;
+  --color-primary: oklch(60% 0.22 248);
+  --color-primary-content: oklch(98% 0.01 248);
+}

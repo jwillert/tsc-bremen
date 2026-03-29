@@ -1,0 +1,28 @@
+ktor-app:
+
+  ingress:
+    enabled: true
+    className: "nginx"
+    annotations:
+      cert-manager.io/cluster-issuer: "letsencrypt"
+      nginx.ingress.kubernetes.io/rate-limit: "100"
+      nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    hosts:
+      - host: tsc-bremen.jwillert.dev
+        paths:
+          - path: /
+            pathType: Prefix
+    tls:
+      - secretName: ktor-app-tls
+        hosts:
+          - tsc-bremen.jwillert.dev
+
+  env:
+    - name: DB_URL
+      value: "jdbc:postgresql://pg-tsc-bremen-rw:5432/tsc_bremen"
+    - name: DATABASE_HOST
+      value: "pg-tsc-bremen-rw"
+    - name: DATABASE_NAME
+      value: "tsc_bremen"
+    - name: DATABASE_PORT
+      value: "5432"

@@ -1,0 +1,31 @@
+ktor-app:
+  replicaCount: 1
+
+  image:
+    repository: ghcr.io/jwillert/tsc-bremen/server
+    tag: "latest"
+    pullPolicy: Always
+
+  env:
+    - name: DATABASE_HOST
+      value: "pg-tsc-bremen-rw"
+    - name: DATABASE_NAME
+      value: "tsc_bremen"
+    - name: DATABASE_PORT
+      value: "5432"
+    - name: DB_URL
+      value: "jdbc:postgresql://pg-tsc-bremen-rw:5432/tsc_bremen"
+
+  flyway:
+    enabled: true
+    image:
+      repository: ghcr.io/jwillert/tsc-bremen/server-flyway
+      tag: "latest"
+      pullPolicy: Always
+
+  secrets:
+    DB_USER: "tsc_bremen"
+    DB_PASSWORD: "tsc_bremen_pw"
+
+  imagePullSecrets:
+    - name: ghcr-cred

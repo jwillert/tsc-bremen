@@ -1,0 +1,3 @@
+ktor-app:
+  image:
+    pullPolicy: IfNotPresent

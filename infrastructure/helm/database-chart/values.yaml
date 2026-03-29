@@ -1,0 +1,16 @@
+postgresql-cnpg:
+  cluster:
+    name: pg-tsc-bremen
+    instances: 2
+    storage:
+      size: 10Gi
+      class: local-path
+
+  roles:
+    - name: tsc_bremen
+      secretName: tsc-bremen-secret
+      password: tsc_bremen_pw
+
+  databases:
+    - name: tsc_bremen
+      owner: tsc_bremen
